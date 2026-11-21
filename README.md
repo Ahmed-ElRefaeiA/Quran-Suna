@@ -16,7 +16,7 @@ A web application providing access to Quranic verses and Hadith using public API
 - Fast performance
 
 ## 🔗 Live Demo
-[View Project](https://ahmedmido-24.github.io/Quran-Suna/)
+[View Project](https://ahmed-elrefaeia.github.io/Quran-Suna/)
 
 ## 📸 Screenshot
 *(<img width="1364" height="678" alt="image" src="https://github.com/user-attachments/assets/45c235fd-6e16-43d2-bc1f-9805b8f1d5cc" />
