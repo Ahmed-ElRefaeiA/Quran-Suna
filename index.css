@@ -1,51 +1,58 @@
-*{
+* {
     padding: 0;
     margin: 0;
     box-sizing: border-box;
     font-family: 'Cairo', sans-serif;
     outline: none;
-    font-family:'thuluth-decorated';
-    font-family:'cairo-bold';
 }
-::-webkit-scrollbar{
-    width: 0;
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
 }
-body{
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+::-webkit-scrollbar-thumb {
+    background: #43a047;
+    border-radius: 3px;
+}
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+body {
     direction: rtl;
     scroll-behavior: smooth;
     overflow-x: hidden;
-     padding:0;
-     margin:0;
-     width:100%;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    background-color: #f9f9f9;
+    color: #232323;
+    -webkit-text-size-adjust: 100%;
 }
-ul,li
-{
+ul, li {
     list-style: none;
 }
-.container
-{
-   /* max-width: 1450px;*/
-    width: 80%;
-    margin: 0 auto ;
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
     position: relative;
-    padding: 0 10px;
-    overflow:hidden;
+    padding: 0 15px;
 }
-section
-{
-    padding: 70px 0;
+section {
+    padding: 60px 0;
 }
-section h3
-{
-    font-size: 30px;
+section h3 {
+    font-size: 28px;
     text-align: center;
     color: #43a047;
-    margin-bottom: 50px;
+    margin-bottom: 40px;
     position: relative;
 }
 section h3::after,
-section h3::before
-{
+section h3::before {
     content: "";
     position: absolute;
     background-color: #43a047;
@@ -53,28 +60,26 @@ section h3::before
     left: 50%;
     transform: translateX(-50%);
 }
-section h3::after
-{
+section h3::after {
     width: 50px;
     bottom: -10px;
 }
-section h3::before
-{
+section h3::before {
     width: 100px;
     bottom: 0px;
 }
 
-.header
-{
-    position:fixed;
+.header {
+    position: fixed;
     top: 0;
     left: 0;
     right: 0;
-    z-index: 1;
+    z-index: 1000;
     transition: .5s all ease-in-out;
+    background-color: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
 }
-.header .container
-{
+.header .container {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -83,90 +88,105 @@ section h3::before
     transition: .5s all ease-in-out;
 }
 
-.header.active 
-{
-    background-color:rgba( 0 , 0 , 0 , 0.6);
+.header.active {
+    background-color: rgba(255, 255, 255, 0.98);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
 }
-.header.active.container
-{
-    height: 80px;
+.header.active .container {
+    height: 70px;
 }
-.header ul{
+.header ul {
     display: flex;
+    align-items: center;
 }
-.header ul li
-{
+.header ul li {
     position: relative;
     cursor: pointer;
+    font-weight: 600;
+    font-size: 16px;
+    padding: 5px 0;
 }
-.header ul  li::after{
+.header ul li::after {
     content: "";
     position: absolute;
     bottom: -5px;
     left: 0;
-    background-color: #000;
+    background-color: #43a047;
     height: 2px;
     transition: .3s all ease-in-out;
     width: 0;
 }
 .header ul li.active::after,
-.header ul li:hover::after
-{
+.header ul li:hover::after {
     width: 100%;
 }
-.header .bars{
+.header .bars {
     display: none;
+    cursor: pointer;
+    color: #43a047;
 }
 .header li:not(:first-of-type),
-.header li:not(:last-of-type)
-{
-    margin:0 15px;
+.header li:not(:last-of-type) {
+    margin: 0 15px;
 }
-.header .logo 
-{
-    font-family:'thuluth-decorated';
-    font-size: 55px;
+.header .logo {
+    font-family: 'thuluth-decorated', 'Cairo', sans-serif;
+    font-size: 36px;
     cursor: pointer;
+    color: #43a047;
 }
 /*main section*/
-.main{
-    background: url(photo/wallpaperflare.com_wallpaper\ \(21\).jpg) center center/cover no-repeat;
+.main {
+    background: url('photo/wallpaperflare.com_wallpaper (21).jpg') center center/cover no-repeat;
+    background-size: cover;
     padding: 0;
+    position: relative;
 }
-.main .title 
-{
+.main::before {
+    content: "";
     position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    color: #000000;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.35);
+    z-index: 1;
 }
-.main .title h2
-{
-    line-height: 1.9;
-    font-size: 40px;
-    margin-bottom: 30px;
-}
-.title .btn
-{
-    border: 2px solid #fff;
-    background: transparent;
-    border-radius: 5px;
-    font-size: 20px;
-    font-weight: 400;
-    color: inherit;
+.main .container {
+    min-height: 100vh;
     display: flex;
     align-items: center;
     position: relative;
+    z-index: 2;
+}
+.main .title {
+    color: #ffffff;
+    max-width: 700px;
+}
+.main .title h2 {
+    line-height: 1.8;
+    font-size: 38px;
+    margin-bottom: 25px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+.title .btn {
+    border: 2px solid #fff;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(5px);
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: 600;
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    position: relative;
     transition: .3s all ease-in-out;
-    padding: 5px 15px ;
+    padding: 10px 24px;
+    cursor: pointer;
 }
-.title .btn i
-{
-    font-size: 25px;
-    margin-left: 25px;
+.title .btn i {
+    font-size: 20px;
+    margin-right: 15px;
+    margin-left: 0;
 }
-.title .btn::after
-{
+.title .btn::after {
     content: "";
     position: absolute;
     right: 0;
@@ -176,51 +196,45 @@ section h3::before
     transition: .3s all ease-in-out;
     background-color: #fff;
     z-index: -1;
+    border-radius: 6px;
 }
-.title .btn:hover
-{
+.title .btn:hover {
     color: #232323;
 }
-.title .btn:hover::after
-{
+.title .btn:hover::after {
     width: 100%;
 }
-.main .container
-{
-    min-height: 100vh;
-}
+
 /*********************************************************************/
-.hadithContainer
-{
-    min-height: 350px;
+.hadithContainer {
+    min-height: 250px;
     position: relative;
-    box-shadow: 4px 4px 0 #d1d9e6 inset,    -4px -4px 4px 0px #d1d9e6 inset;
-    border-radius: 15px;
+    background: #ffffff;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    border-radius: 16px;
     color: #232323;
     text-align: center;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 50px 20px;
-    padding-top: 70px;
+    padding: 40px 30px;
+    font-size: 20px;
+    line-height: 2;
 }
 
-
-
-.hadith .buttons
-    {
-        display: flex;
-        justify-content: space-between;
-        margin-top: 20px;
-        /* padding: 200px ; */
-    }
-    .buttons p
-    {
-        background: transparent;
-        border: none;
-    }
-    .hadith .buttons div
-    {
+.hadith .buttons {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 25px;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+.buttons p {
+    background: transparent;
+    border: none;
+}
+.hadith .buttons div {
     position: relative;
     margin: 0;
     padding: 0.8em 1em;
@@ -232,684 +246,585 @@ section h3::before
     cursor: pointer;
     border: none;
     text-transform: uppercase;
-    background-color: #333;
     border-radius: 10px;
-    color: #fff;
-    font-weight: 300;
-    font-size: 18px;
+    font-weight: 600;
+    font-size: 16px;
     font-family: inherit;
     z-index: 0;
     overflow: hidden;
     transition: all 0.3s cubic-bezier(0.02, 0.01, 0.47, 1);
-        background: linear-gradient(60deg , #004953 ,#43a047);
-        box-shadow: 0 4px 20px 0 rgba(0, 0, 0, .14) , 7px 10px -5px rgba(76, 175, 88, .4);
-        color: #fff;
-        padding: 10px 20px ;
-        cursor: pointer;
-    }
+    background: linear-gradient(60deg, #004953, #43a047);
+    box-shadow: 0 4px 20px 0 rgba(0, 0, 0, .14), 7px 10px -5px rgba(76, 175, 88, .4);
+    color: #fff;
+    padding: 10px 24px;
+}
 
-    .buttons div:hover {
+.buttons div:hover {
     animation: sh0 0.5s ease-in-out both;
-    }
+}
 
-    @keyframes sh0 {
-    0% {
-        transform: rotate(0deg) translate3d(0, 0, 0);
-    }
+@keyframes sh0 {
+    0% { transform: rotate(0deg) translate3d(0, 0, 0); }
+    25% { transform: rotate(5deg) translate3d(0, 0, 0); }
+    50% { transform: rotate(-5deg) translate3d(0, 0, 0); }
+    75% { transform: rotate(1deg) translate3d(0, 0, 0); }
+    100% { transform: rotate(0deg) translate3d(0, 0, 0); }
+}
 
-    25% {
-        transform: rotate(7deg) translate3d(0, 0, 0);
-    }
-
-    50% {
-        transform: rotate(-7deg) translate3d(0, 0, 0);
-    }
-
-    75% {
-        transform: rotate(1deg) translate3d(0, 0, 0);
-    }
-
-    100% {
-        transform: rotate(0deg) translate3d(0, 0, 0);
-    }
-    }
-
-    .buttons div:hover span {
-    animation: storm 0.7s ease-in-out both;
-    animation-delay: 0.06s;
-    }
-
-    .buttons div::before,
-    .buttons div::after {
-    content: '';
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    width: 100px;
-    height: 100px;
-    border-radius: 50%;
+.hadith .buttons .number {
+    padding: 10px 20px;
+    color: #43a047;
     background: #fff;
-    opacity: 0;
-    transition: transform 0.15s cubic-bezier(0.02, 0.01, 0.47, 1), opacity 0.15s cubic-bezier(0.02, 0.01, 0.47, 1);
-    z-index: -1;
-    transform: translate(100%, -25%) translate3d(0, 0, 0);
-    }
+    border-radius: 10px;
+    box-shadow: 0 4px 20px 0 rgba(0, 0, 0, .08);
+    font-weight: 700;
+}
 
-    .buttons div:hover::before,
-    .buttons div:hover::after {
-    opacity: 0.15;
-    transition: transform 0.2s cubic-bezier(0.02, 0.01, 0.47, 1), opacity 0.2s cubic-bezier(0.02, 0.01, 0.47, 1);
-    }
-
-    .buttons div:hover::before {
-    transform: translate3d(50%, 0, 0) scale(0.9);
-    }
-
-    .buttons div:hover::after {
-    transform: translate(50%, 0) scale(1.1);
-    }
-    .hadith .buttons .number
-    {
-        padding: 10px 20px;
-        color: #43a047;
-        background: transparent;
-        box-shadow: 0 4px 20px 0 rgba(0, 0, 0, .14) , 7px 10px -5px rgba(76, 175, 88, .4);
-    }
 /* lectures-container Section*/
-.lectures-container
-{
+.lectures-container {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
     flex-wrap: wrap;
+    gap: 30px;
 }
 .lectures-container .right,
-.lectures-container .left
-{
-    width: 48%;
+.lectures-container .left {
+    width: calc(50% - 15px);
 }
 /*right section*/
-.lectures-container .right .lec
-{
+.lectures-container .right .lec {
     display: flex;
     align-items: center;
-    margin-bottom: 20px ;
-    box-shadow: 0 0 5px rgb(0, 0, 0 ,.4);
+    margin-bottom: 20px;
+    background: #fff;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    border-radius: 12px;
     padding: 20px;
-    transition: .5s all ease-in-out;
+    transition: .4s all ease-in-out;
     cursor: pointer;
+    gap: 20px;
 }
-.lectures-container .right .lec:hover
-{
-    transform: scale(.95);
-    transition: 0.5s ease-in-out;
-    background: rgb(4,191,159);
-    background: linear-gradient(90deg, rgba(4,191,159,1) 0%, rgba(47,47,135,1) 0%, rgba(0,212,255,1) 100%);
+.lectures-container .right .lec:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(67, 175, 88, 0.2);
 }
-.lec .lec-text
-{
-    width: calc(100% - 150px);
+.lec .lec-text {
+    width: calc(100% - 110px);
     color: #232323;
 }
-.lec img
-{
-    width: 120px;
-    height: 120px;
+.lec img {
+    width: 100px;
+    height: 100px;
     border-radius: 50%;
     object-fit: cover;
-    margin-right: auto;
+    flex-shrink: 0;
 }
-.lec-text h4
-{
-    font-size: 19px;
+.lec-text h4 {
+    font-size: 18px;
+    margin-bottom: 5px;
+    color: #2e7d32;
 }
-.lec-text p
-{
-    font-size: 16px;
-    margin-bottom: 7px;
+.lec-text p {
+    font-size: 15px;
+    margin-bottom: 8px;
+    color: #666;
 }
 
 .links {
-    width: fit-content;
-    min-width: 100px;
-    height: 45px;
-    padding: 8px;
-    border-radius: 5px;
-    border: 2.5px solid transparent;
-    box-shadow: 0px 0px 20px -20px;
-    cursor: pointer;
-    background-color: transparent;
-    transition: all 0.2s ease-in-out 0ms;
-    user-select: none;
-    font-family: 'Poppins', sans-serif;
-    text-decoration: none;
-    font-size: 20px;
-    color: #674be4;
-    }
-
-    .links:hover {
-    background-color: transparent;
-    box-shadow: 0px 0px 20px -18px;
-    }
-
-    .links:active {
-    transform: scale(0.95);
-    }
-/*left section*/
-.left
-{
-    position: sticky;
-    top: 0;
-}
-.lectures-container .left iframe
-{
-    width: 100%;
-    height: 400px;
+    display: inline-block;
+    padding: 6px 14px;
     border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    background: #43a047;
+    margin-top: 5px;
+    margin-left: 5px;
+    transition: all 0.2s ease-in-out;
+}
+.links:hover {
+    background-color: #2e7d32;
+    transform: translateY(-2px);
+}
+
+/*left section*/
+.left {
+    position: sticky;
+    top: 90px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.lectures-container .left iframe {
+    width: 100%;
+    height: 315px;
+    border-radius: 12px;
+    border: none;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
 }
 
 /*Quran section*/
 
-.surahasContainer
-{
-    display: flex;   /*you can add justify-content: space-between*/
-    flex-wrap: wrap;
+.quran-search {
+    max-width: 100%;
+    margin-bottom: 20px;
+    position: relative;
+    display: flex;
+    align-items: center;
 }
-.surahasContainer .surah
-{
-    min-height: 100px;
-    min-width: 150px;
-    box-shadow: 0 0 5px rgb(0, 0, 0,.4);
+.quran-search input {
+    width: 100%;
+    padding: 12px 20px 12px 45px;
+    border: 1px solid rgba(67, 160, 71, 0.2);
+    border-radius: 15px;
+    font-size: 16px;
+    font-family: 'Cairo', sans-serif;
+    outline: none;
+    transition: var(--transition);
+    background: var(--card-bg);
+    box-shadow: var(--shadow);
+}
+.quran-search input:focus {
+    border-color: var(--primary-color);
+    box-shadow: var(--shadow-hover);
+}
+.quran-search i {
+    position: absolute;
+    left: 20px;
+    color: var(--text-muted);
+    font-size: 18px;
+}
+.quran-search input:focus + i {
+    color: var(--primary-color);
+}
+
+
+.surahasContainer {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 15px;
+}
+.surahasContainer .surah {
+    min-height: 90px;
+    background: #fff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
     text-align: center;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     cursor: pointer;
-    transition: .5s all ease-in-out;
+    transition: .3s all ease-in-out;
     color: #232323;
-    font-size: 17px;
-    margin: 5px auto;
+    font-size: 16px;
+    padding: 15px;
+    border-radius: 12px;
     font-family: 'Cairo', sans-serif;
-    font-style: oblique;
-    font-weight: 800;
+    font-weight: 700;
 }
-.surahasContainer .surah:hover
-{
-    transform: scale(1.05);
-    background: rgb(164,164,164);
-    background: linear-gradient(311deg, rgba(164,164,164,1) 0%, rgba(116,168,179,1) 33%);
+.surahasContainer .surah:hover {
+    transform: translateY(-4px);
+    background: #e8f5e9;
+    color: #2e7d32;
+    box-shadow: 0 6px 18px rgba(67, 175, 88, 0.2);
+}
+.surahasContainer .surah p:last-child {
+    font-size: 13px;
+    color: #7f8c8d;
+    font-weight: 400;
+    margin-top: 4px;
+}
+
+.quran-lis {
+    text-align: center;
+}
+.QuranButton {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px 28px;
+    background-color: #43a047;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: background 0.3s;
+    box-shadow: 0 4px 15px rgba(67, 175, 88, 0.3);
+}
+.QuranButton:hover {
+    background-color: #2e7d32;
 }
 
 /***time of pray*/
-.pray .cards
-{
+.pray .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+}
+.cards .card {
+    background: #fff;
+    width: 100%;
+    min-height: 280px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+    padding: 25px 15px;
+    border-radius: 16px;
+    text-align: center;
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
 }
-.cards .card
-{
-    width: 250px;
-    min-height: 320px;
-    box-shadow: 0 0 5px rgba( 0 , 0 , 0 , 0.4);
-    padding: 30px 20px;
-    margin: 20px auto;
-    cursor: progress;
-}
-.card .circle
-{
+.card .circle {
     position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
 }
-.circle svg
-{
-    width: 210px;
-    height: 210px;
+.circle svg {
+    width: 160px;
+    height: 160px;
 }
-.circle svg circle
-{
+.circle svg circle {
     width: 100%;
     height: 100%;
     fill: none;
-    stroke-width: 10;
+    stroke-width: 8;
     stroke: #43a047;
-    transform: translate(5px ,5px);
-    -webkit-transform: translate(5px ,5px);
-    -moz-transform: translate(5px ,5px);
-    -ms-transform: translate(5px ,5px);
-    -o-transform: translate(5px ,5px);
+    transform: translate(2px, 2px);
     stroke-dasharray: 1000;
     stroke-dashoffset: 1000;
     animation: dash 10s ease-in-out alternate infinite;
-    -webkit-animation: dash 15s ease-in-out alternate infinite;
 }
 @keyframes dash {
-    from {
-    stroke-dashoffset: 1000;
-    }
-    to {
-    stroke-dashoffset: 450;
-    }
+    from { stroke-dashoffset: 1000; }
+    to { stroke-dashoffset: 450; }
 }
-.circle .praytime
-{
+.circle .praytime {
     position: absolute;
     left: 50%;
     top: 50%;
-    transform: translate(-50% , -50%);
-    -webkit-transform: translate(-50% , -50%);
-    -moz-transform: translate(-50% , -50%);
-    -ms-transform: translate(-50% , -50%);
-    -o-transform: translate(-50% , -50%);
-    color: #43a047;
-    font-size: 40px;
-    font-family: cursive;
+    transform: translate(-50%, -50%);
+    color: #2e7d32;
+    font-size: 26px;
+    font-weight: bold;
+    font-family: 'Cairo', sans-serif;
 }
-.card p
-{
+.card p {
     color: #43a047;
-    font-size: 25px;
-    margin-top: 20px;
+    font-size: 22px;
+    margin-top: 15px;
     text-align: center;
     font-weight: bold;
-    font-family: cursive;
 }
 
-/*section SVG Waves Animation*/
-.footer
-{
+/* Footer Section */
+.footer {
     padding: 0;
+    background-color: #2e7d32;
+    color: #fff;
 }
-.footer svg
-{
-    fill: #43a047;
-    transform: translateY(147px);
-    transition: .7s transform ease-in-out;
+.footer svg {
+    fill: #2e7d32;
+    transform: translateY(2px);
+    width: 100%;
+    height: 80px;
 }
-
-    /*social icon*/
-    .footer .social
-    {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        /* background-color: #43a047; */
-    }
-    .footer .social a
-    {
-        margin: 15px;
-        font-size: 35px;
-        color: #fff;
-    }
-
-
-
-    :root {
-        --bg: #fdfdfd;     
-        --color-icon:   #535c68;  
-        --social-icon1: #cf1d3f;
-        --social-icon2: #3b5999;
-        --social-icon3: #000000;
-        --social-icon4: #cd201f;
-        --social-icon5: #0077B5;  
-    }
-    
-    
-    .section_Social {
-        display: flex;
-        align-items: center;
-        justify-content: center;  
-        background: var(--bg);
-        z-index: -10;
-        padding: 5px;
-        margin: 0;
-        font-size: 35px;
-    }
-    
-    .icon-list {
-        width: 100%;
-        max-width: 50rem;
-        padding: 0 1.5rem;
-        display: flex;
-        justify-content: space-between;
-    }
-    
-    .icon-item {
-        list-style: none
-    }
-    
-    .icon-link {  
+.section_Social {
     display: flex;
-    font-size: 3rem;
-    text-decoration: none;
-    color: var(--color-icon);
-    width: auto;
-    height: auto;
-    transition: .5s linear;
-    position: relative;
-    z-index: 1;
-    margin: auto;
-    flex-wrap: wrap;
     align-items: center;
-    }
-    
-    .icon-link:hover {
-        color: #fff;
-    }
-    
-    .icon-link i {
-        margin: auto;    
-    }
-    
-    .icon-link::before {  
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        width: 6rem;
-        height: 6rem;
-        background: #000;
-        border-radius: 50%;
-        z-index: -1;
-        transform: scale(0);
-        transition: 0.3s cubic-bezier(.95, .32, .37, 1.21);
-    }
-        
-    .icon-link:hover::before {  
-        transform: scale(1);
-    }
-    
-    .icon-item:nth-child(1) a:hover:before { 
-        background: var(--social-icon1); 
-    }
-    
-    .icon-item:nth-child(2) a:hover:before { 
-        background: var(--social-icon2); 
-    }
-    
-    .icon-item:nth-child(3) a:hover:before { 
-        background: var(--social-icon3); 
-    }
-    
-    .icon-item:nth-child(4) a:hover:before { 
-        background: var(--social-icon4); 
-    }
-    
-    .icon-item:nth-child(5) a:hover:before { 
-        background: var(--social-icon5); 
-    }
-
-
-
-
+    justify-content: center;
+    background: #2e7d32;
+    padding: 20px 0 40px;
+}
+.icon-list {
+    width: 100%;
+    max-width: 400px;
+    padding: 0 1rem;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+.icon-item {
+    list-style: none;
+}
+.icon-link {
+    display: flex;
+    font-size: 24px;
+    text-decoration: none;
+    color: #fff;
+    width: 50px;
+    height: 50px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 50%;
+    transition: .3s ease;
+    align-items: center;
+    justify-content: center;
+}
+.icon-link:hover {
+    background: #fff;
+    color: #2e7d32;
+    transform: translateY(-3px);
+}
 
 /*ayat popup*/
-.surah-popup
-{
+.surah-popup {
     position: fixed;
     top: 0;
     bottom: 0;
     left: 0;
     right: 0;
-    z-index: 2;
-    background-color: #dfd9d9;
-    overflow-x: hidden;;
-    transform: translateX(100%);
+    z-index: 2000;
+    background: rgba(0,0,0,0.8);
+    backdrop-filter: blur(10px);
+    overflow-y: auto;
+    transform: translateY(100%);
+    opacity: 0;
+    visibility: hidden;
+    transition: .4s all ease-in-out;
     color: #000;
-}
-@import url('https://fonts.googleapis.com/css?family=Source+Code+Pro:200');
-.surah-popup.active
-{
-        transform: translateX(0);
-        transition: .7s transform ease-in-out;
-        background-image:url('https://static.pexels.com/photos/414171/pexels-photo-414171.jpeg');
-        background-repeat: no-repeat;
-        background-attachment: fixed;
-        background-size: cover;
-        -webkit-animation: slidein 100s;
-        animation: slidein 100s;
-        -webkit-animation-fill-mode: forwards;
-        animation-fill-mode: forwards;
-        -webkit-animation-iteration-count: infinite;
-        animation-iteration-count: infinite;
-        -webkit-animation-direction: alternate;
-        animation-direction: alternate;
-        -webkit-transition: .7s transform ease-in-out;
-        -moz-transition: .7s transform ease-in-out;
-        -ms-transition: .7s transform ease-in-out;
-        -o-transition: .7s transform ease-in-out;
-	max-width: 100%;
-        height: auto;
-        overflow-x: hidden;
-
-}
-@-webkit-keyframes slidein {
-    from {background-position: top; background-size:3000px; }
-    to {background-position: -100px 0px;background-size:2750px;}
-    }
-    
-    @keyframes slidein {
-    from {background-position: top;background-size:3000px; }
-    to {background-position: -100px 0px;background-size:2750px;}
-    
-    }
-.surah-popup::-webkit-scrollbar
-{
-    width: 10px;
-    background-color: #ffffff;
-}
-.surah-popup::-webkit-scrollbar-thumb
-{
-    background-color: #43a047;
-}
-.close-popup
-{
-    position: sticky;
-    top: 13px;
-    right: 35px;
-	width: 0;
-	height: 30px;
-    box-shadow: 0 0 4px rgba(0, 0, 0, .6);
-    /* display: flex;
-    align-items: center;
-    justify-content: center; */
-    /* position: relative;
-    top: 5px;
-    right: 5px; */
-    font-size: 23px;
-    color: #121212;
-    cursor: pointer;
-    border: none;
-}
-.surah-popup .ayat
-{
     padding: 20px;
-    width: calc(100% - 10px);
-    margin-top: 25px;
-    color: #121212;
-    text-align: center;
-     height: auto;
-
 }
-
-.Btn {
-    margin: auto;
-	border-radius: 20px;
-	background-color: #667292;
-	box-shadow: 10px 15px 40px #36486b;
-	width: 75px;
-	height: 80px;
-	color: #bccad6;
-	border: none;
+.surah-popup.active {
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+    background-image: linear-gradient(135deg, #f5f7fa, #c3cfe2);
 }
-.Btn:hover {
-	border: none;
-	background-color: #8d9db6;
-	opacity: 1;
-	color: #36486b;
+.close-popup {
+    position: sticky;
+    top: 20px;
+    left: 20px;
+    z-index: 10;
+    display: flex;
+    justify-content: flex-end;
 }
-.Btn:hover {
-	transition: 0.5s ease-in-out;
-	background: #8d9db6;
-}
-
-.Btn {
-	--color1: #36486b;
-	--color2: #bccad6;
-	font-family: cambria;
-	text-align: center;
-	font-size: 46px;
-	background: repeating-linear-gradient(
-		45deg,
-		var(--color1),
-		var(--color1) 30px,
-		var(--color2) 30px,
-		var(--color2) 60px
-	);
-	background-clip: text;
-	color: transparent;
-	-webkit-background-clip: text;
-	animation: 40s linear 0s infinite move;
+.close-popup .Btn {
+    background-color: #43a047;
+    color: #fff;
     border: none;
-}
-
-@keyframes move {
-	from {
-		background-position: 0px;
-	}
-
-	to {
-		background-position: 1000px;
-	}
-}
-.surah-popup .ayat p
-{
-    line-height: 2;
-    width: 100%;
-    border-bottom: 2px solid #15281a;  /* to make a border between line in quran*/ 
-    margin-bottom: 10px;
-    font-family: 'Cairo', sans-serif;
-    font-style: oblique;
-    font-weight: 800;
-}
-/*scroll button */
-.scrollBtn
-{
-    position: fixed;
-    bottom: 0;
-    right: 20px;
-    color: #fdfdfd;
-    width: 50px;
-    height: 50px;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color:#3aa340;
-    border-radius: 50%;
-    font-size: 25px;
-    transition: 1s bottom ease-in-out;
-    bottom: -50px;
-    cursor: pointer;
+    transition: 0.3s;
 }
-.scrollBtn.active
-{
+.close-popup .Btn:hover {
+    background-color: #2e7d32;
+    transform: scale(1.05);
+}
+.surah-popup .ayat {
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 30px;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    color: #232323;
+    text-align: center;
+}
+.surah-popup .ayat p {
+    line-height: 2.4;
+    font-size: 22px;
+    border-bottom: 1px dashed #e0e0e0;
+    padding: 15px 0;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 700;
+}
+
+/*scroll button */
+.scrollBtn {
+    position: fixed;
+    bottom: -50px;
+    right: 20px;
+    color: #fdfdfd;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #43a047;
+    border-radius: 50%;
+    font-size: 20px;
+    transition: .4s bottom ease-in-out;
+    cursor: pointer;
+    z-index: 999;
+    box-shadow: 0 4px 15px rgba(67, 175, 88, 0.4);
+}
+.scrollBtn.active {
     bottom: 20px;
 }
-@media (max-width : 1024px)
-{
-	.container
-	{
-	width: 100%;
-	overflow: hidden;
-	}
-    .lectures-container .right,.lectures-container .left
-    {
+
+/* Responsive Media Queries for Mobile & Tablet */
+@media (max-width: 1024px) {
+    .lectures-container .right,
+    .lectures-container .left {
         width: 100%;
-	overflow-x: hidden;
     }
-    .header .bars
-    {
+    .left {
+        position: static;
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        width: 95%;
+        padding: 0 10px;
+    }
+    section {
+        padding: 40px 0;
+    }
+    section h3 {
+        font-size: 24px;
+        margin-bottom: 30px;
+    }
+    .header .container {
+        height: 60px;
+    }
+    .header .logo {
+        font-size: 28px;
+    }
+    .header .bars {
         display: block;
         font-size: 24px;
     }
-    .header ul
-    {
-        position: absolute;
-        left: 0;
-        top: 70px;
-        width: 220px;
-        background-color: rgba(0, 0, 0, .6);
-        flex-direction: column;
-        padding: 0 50px;
-        text-align: center;
-        transform: translateX(-100%);
-        transition: .7s all ease-in-out;
-}
-    .header ul.active
-    {
-        transform: translateX(10px);
-}
-    .header li:not(:first-of-type),.header li:not(:last-of-type)   
-    {
-        margin: 15px 0;
-    }
-  /*  .surah-popup.active
-{
-    background: #707b9b;
-	
-}
-}*/
-
-@media (max-width: 768px) {
-
-  .container{
-
-    width: 100%; /* Takes up the full width of the screen */
-
-    padding: 0 10px; /* Adds some padding to the sides for better readability */
-
-	  overflow: hidden;
-  }
-	.section_Social {
-		    display: none;
-	}
-
-}
-/* @media (max-width: 500px) {
-    .container
-    {
-        max-width: 750px;
+    .header ul {
+        position: fixed;
+        right: 0;
+        top: 60px;
         width: 100%;
-        margin: 0 auto ;
-        position: relative;
-        padding: 0 2px;
+        max-width: 280px;
+        height: calc(100vh - 60px);
+        background-color: #ffffff;
+        flex-direction: column;
+        padding: 30px 20px;
+        text-align: right;
+        transform: translateX(100%);
+        transition: .4s transform ease-in-out;
+        box-shadow: -5px 0 20px rgba(0,0,0,0.1);
+        align-items: flex-start;
+        z-index: 1000;
     }
-} */
-/* @media (min-width: 992px) {
-    .container {
-    max-width:  970px;
-    width: 100%;
-    margin: 0 auto ;
-    position: relative;
-    padding: 0 5px;
+    .header ul.active {
+        transform: translateX(0);
     }
-} */
+    .header li:not(:first-of-type),
+    .header li:not(:last-of-type) {
+        margin: 12px 0;
+    }
+    .header ul li {
+        font-size: 18px;
+        width: 100%;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #f1f1f1;
+    }
+    .main .title h2 {
+        font-size: 26px;
+        line-height: 1.6;
+    }
+    .hadithContainer {
+        padding: 25px 15px;
+        font-size: 17px;
+        min-height: 200px;
+    }
+    .hadith .buttons {
+        justify-content: center;
+    }
+    .lectures-container .right .lec {
+        flex-direction: column;
+        text-align: center;
+        padding: 15px;
+    }
+    .lec img {
+        margin: 0 auto;
+    }
+    .lec .lec-text {
+        width: 100%;
+    }
+    .surahasContainer {
+        grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+        gap: 10px;
+    }
+    .surahasContainer .surah {
+        min-height: 80px;
+        padding: 10px;
+        font-size: 15px;
+    }
+    .surah-popup .ayat {
+        padding: 15px;
+    }
+    .surah-popup .ayat p {
+        font-size: 18px;
+    }
+}
 
-.QuranButton 
-{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 10px 20px;
-    background-color: #4CAF50;
-    color: white;
-    text-decoration: none;
-    border-radius: 4px;
-    font-size: 16px;
-    border: none;
-    cursor: pointer;
+@media (max-width: 480px) {
+    .main .title h2 {
+        font-size: 22px;
+    }
+    .surahasContainer {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .cards .card {
+        min-height: 250px;
+    }
+}
+
+
+
+.path-0 {
+  animation: pathAnim-0 4s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes pathAnim-0 {
+  0% {
+    d: path("M 0,400 L 0,400 C 35.62462746959106,254.13053571776405 71.24925493918212,108.26107143552811 113,53 C 154.75074506081788,-2.261071435528111 202.62760771286253,33.08624997565161 252,67 C 301.3723922871375,100.91375002434839 352.2403142093678,133.39392866186546 402,141 C 451.7596857906322,148.60607133813454 500.4111354496662,131.33803537688658 543,128 C 585.5888645503338,124.66196462311343 622.1151439919678,135.2539298305883 656,132 C 689.8848560080322,128.7460701694117 721.1282885824631,111.64624530076021 761,99 C 800.8717114175369,86.35375469923979 849.3717016781799,78.16108896637088 898,82 C 946.6282983218201,85.83891103362912 995.3849047048179,101.70939883375628 1039,114 C 1082.615095295182,126.29060116624372 1121.088679502549,135.00131569860406 1161,127 C 1200.911320497451,118.99868430139593 1242.2603772849861,94.28533837182741 1289,137 C 1335.7396227150139,179.7146616281726 1387.869811357507,289.8573308140863 1440,400 L 1440,400 L 0,400 Z");
+  }
+  25% {
+    d: path("M 0,400 L 0,400 C 54.00057373667258,264.1779929487055 108.00114747334516,128.35598589741093 146,76 C 183.99885252665484,23.64401410258907 205.99598384329192,54.75404935906175 244,64 C 282.0040161567081,73.24595064093825 336.014917153487,60.62781666634202 385,51 C 433.985082846513,41.37218333365798 477.94434754276017,34.73468397557015 521,53 C 564.0556524572398,71.26531602442985 606.2076926754722,114.4334474313774 652,132 C 697.7923073245278,149.5665525686226 747.2248817553509,141.53152629892037 793,141 C 838.7751182446491,140.46847370107963 880.8927803031241,147.44044737294124 921,143 C 961.1072196968759,138.55955262705876 999.2039970321525,122.70668420931469 1041,121 C 1082.7960029678475,119.29331579068531 1128.2912315682665,131.7328157897999 1179,104 C 1229.7087684317335,76.2671842102001 1285.631076694781,8.362052631485739 1330,51 C 1374.368923305219,93.63794736851426 1407.1844616526096,246.81897368425712 1440,400 L 1440,400 L 0,400 Z");
+  }
+  50% {
+    d: path("M 0,400 L 0,400 C 56.08432158294657,291.4411096492238 112.16864316589314,182.88221929844755 155,125 C 197.83135683410686,67.11778070155245 227.409748919374,59.91223245543358 268,58 C 308.590251080626,56.08776754456642 360.19236115661073,59.468850879818106 404,75 C 447.80763884338927,90.5311491201819 483.8208064541833,118.21236402529401 522,123 C 560.1791935458167,127.78763597470599 600.5244130266558,109.68169301900592 647,93 C 693.4755869733442,76.31830698099408 746.0815414391935,61.06086389868234 796,61 C 845.9184585608065,60.93913610131766 893.1494212165696,76.07485138626468 938,81 C 982.8505787834304,85.92514861373532 1025.3207736945278,80.63973055625895 1064,92 C 1102.6792263054722,103.36026944374105 1137.5674840053196,131.3662263886995 1172,129 C 1206.4325159946804,126.6337736113005 1240.4092902841944,93.895363888943 1285,134 C 1329.5907097158056,174.104636111057 1384.7953548579028,287.05231805552853 1440,400 L 1440,400 L 0,400 Z");
+  }
+  75% {
+    d: path("M 0,400 L 0,400 C 30.571693178377217,256.0344100340169 61.143386356754434,112.06882006803383 109,61 C 156.85661364324557,9.931179931966167 221.99814775135945,51.75912976188158 269,67 C 316.00185224864055,82.24087023811842 344.8640226378076,70.89466088443987 389,77 C 433.1359773621924,83.10533911556013 492.5457616974105,106.66222670035893 534,109 C 575.4542383025895,111.33777329964107 598.9529305725503,92.45643231412438 645,93 C 691.0470694274497,93.54356768587562 759.6425160123883,113.51204404314356 801,108 C 842.3574839876117,102.48795595685644 856.477005377896,71.49539151330133 900,80 C 943.522994622104,88.50460848669867 1016.4494624760277,136.50638990365118 1061,145 C 1105.5505375239723,153.49361009634882 1121.7251447179926,122.4790488720939 1158,84 C 1194.2748552820074,45.5209511279061 1250.649958652002,-0.4225853920268321 1301,51 C 1351.350041347998,102.42258539202683 1395.675020673999,251.2112926960134 1440,400 L 1440,400 L 0,400 Z");
+  }
+  100% {
+    d: path("M 0,400 L 0,400 C 35.62462746959106,254.13053571776405 71.24925493918212,108.26107143552811 113,53 C 154.75074506081788,-2.261071435528111 202.62760771286253,33.08624997565161 252,67 C 301.3723922871375,100.91375002434839 352.2403142093678,133.39392866186546 402,141 C 451.7596857906322,148.60607133813454 500.4111354496662,131.33803537688658 543,128 C 585.5888645503338,124.66196462311343 622.1151439919678,135.2539298305883 656,132 C 689.8848560080322,128.7460701694117 721.1282885824631,111.64624530076021 761,99 C 800.8717114175369,86.35375469923979 849.3717016781799,78.16108896637088 898,82 C 946.6282983218201,85.83891103362912 995.3849047048179,101.70939883375628 1039,114 C 1082.615095295182,126.29060116624372 1121.088679502549,135.00131569860406 1161,127 C 1200.911320497451,118.99868430139593 1242.2603772849861,94.28533837182741 1289,137 C 1335.7396227150139,179.7146616281726 1387.869811357507,289.8573308140863 1440,400 L 1440,400 L 0,400 Z");
+  }
+}
+
+.path-1 {
+  animation: pathAnim-1 4s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes pathAnim-1 {
+  0% {
+    d: path("M 0,400 L 0,400 C 39.59928389163461,319.52156382200707 79.19856778326923,239.0431276440141 124,208 C 168.80143221673077,176.9568723559859 218.80501275855778,195.34905324595059 269,209 C 319.1949872414422,222.65094675404941 369.5813811824996,231.56065937218338 415,242 C 460.4186188175004,252.43934062781662 500.86946251144377,264.408309265316 536,270 C 571.1305374885562,275.591690734684 600.9407687717254,274.8061035665526 644,267 C 687.0592312282746,259.1938964334474 743.3674624016546,244.36727646847368 789,248 C 834.6325375983454,251.63272353152632 869.5893816216561,273.7247905595526 907,266 C 944.4106183783439,258.2752094404474 984.2750111117211,220.7335612933158 1031,223 C 1077.7249888882789,225.2664387066842 1131.3105739314597,267.3409642671842 1183,268 C 1234.6894260685403,268.6590357328158 1284.48269316244,227.90258163794738 1327,243 C 1369.51730683756,258.0974183620526 1404.7586534187799,329.0487091810263 1440,400 L 1440,400 L 0,400 Z");
+  }
+  25% {
+    d: path("M 0,400 L 0,400 C 35.03620384651481,315.0120431577475 70.07240769302962,230.02408631549497 110,203 C 149.92759230697038,175.97591368450503 194.74657307439628,206.9156978957676 248,216 C 301.2534269256037,225.0843021042324 362.94130000938526,212.31312210143454 410,220 C 457.05869999061474,227.68687789856546 489.48822688806285,255.8318136984943 528,253 C 566.5117731119371,250.1681863015057 611.1057924383631,216.35962310458828 649,224 C 686.8942075616369,231.64037689541172 718.0886033584845,280.7296938831525 762,280 C 805.9113966415155,279.2703061168475 862.539794127699,228.72160136280166 912,219 C 961.460205872301,209.27839863719834 1003.7522201307197,240.3839006656408 1041,241 C 1078.2477798692803,241.6160993343592 1110.4513253494217,211.74279597463516 1153,211 C 1195.5486746505783,210.25720402536484 1248.4424784715936,238.64491543581852 1298,275 C 1347.5575215284064,311.3550845641815 1393.778760764203,355.6775422820907 1440,400 L 1440,400 L 0,400 Z");
+  }
+  50% {
+    d: path("M 0,400 L 0,400 C 31.09733513481926,333.6753783740232 62.19467026963852,267.35075674804636 112,232 C 161.80532973036148,196.6492432519536 230.3186540562652,192.2723513818377 283,196 C 335.6813459437348,199.7276486181623 372.53071350530087,211.55983772460283 414,224 C 455.46928649469913,236.44016227539717 501.5584919225314,249.4882977197509 537,240 C 572.4415080774686,230.5117022802491 597.2353188045736,198.4869713963936 634,189 C 670.7646811954264,179.5130286036064 719.5002328591743,192.56381669467464 763,203 C 806.4997671408257,213.43618330532536 844.7637497587295,221.25776182490762 892,225 C 939.2362502412705,228.74223817509238 995.4447681059075,228.40513600569486 1049,222 C 1102.5552318940925,215.59486399430514 1153.45717781764,203.12169415231293 1199,190 C 1244.54282218236,176.87830584768707 1284.7265206235313,163.10808738505344 1324,198 C 1363.2734793764687,232.89191261494656 1401.6367396882342,316.4459563074733 1440,400 L 1440,400 L 0,400 Z");
+  }
+  75% {
+    d: path("M 0,400 L 0,400 C 43.338024752133364,311.5667898547773 86.67604950426673,223.13357970955465 135,204 C 183.32395049573327,184.86642029044535 236.63382673506646,235.0324710165587 285,259 C 333.36617326493354,282.9675289834413 376.78864355546744,280.7365362242106 413,268 C 449.21135644453256,255.26346377578938 478.21159904306387,232.0213840865988 523,219 C 567.7884009569361,205.9786159134012 628.364960272277,203.17792742939415 674,211 C 719.635039727723,218.82207257060585 750.3285598678281,237.2669061958248 787,233 C 823.6714401321719,228.7330938041752 866.3208002564108,201.75444778730665 914,199 C 961.6791997435892,196.24555221269335 1014.3882391065292,217.71530265494872 1058,222 C 1101.6117608934708,226.28469734505128 1136.126243317473,213.3843415928984 1172,207 C 1207.873756682527,200.6156584071016 1245.1067876235793,200.74733097345762 1290,234 C 1334.8932123764207,267.2526690265424 1387.4466061882104,333.6263345132712 1440,400 L 1440,400 L 0,400 Z");
+  }
+  100% {
+    d: path("M 0,400 L 0,400 C 39.59928389163461,319.52156382200707 79.19856778326923,239.0431276440141 124,208 C 168.80143221673077,176.9568723559859 218.80501275855778,195.34905324595059 269,209 C 319.1949872414422,222.65094675404941 369.5813811824996,231.56065937218338 415,242 C 460.4186188175004,252.43934062781662 500.86946251144377,264.408309265316 536,270 C 571.1305374885562,275.591690734684 600.9407687717254,274.8061035665526 644,267 C 687.0592312282746,259.1938964334474 743.3674624016546,244.36727646847368 789,248 C 834.6325375983454,251.63272353152632 869.5893816216561,273.7247905595526 907,266 C 944.4106183783439,258.2752094404474 984.2750111117211,220.7335612933158 1031,223 C 1077.7249888882789,225.2664387066842 1131.3105739314597,267.3409642671842 1183,268 C 1234.6894260685403,268.6590357328158 1284.48269316244,227.90258163794738 1327,243 C 1369.51730683756,258.0974183620526 1404.7586534187799,329.0487091810263 1440,400 L 1440,400 L 0,400 Z");
+  }
 }
