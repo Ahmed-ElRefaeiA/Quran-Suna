@@ -1,265 +1,226 @@
-// the btn explore
-let exploreBtn = document.querySelector('.title .btn'),
-    HadithSection = document.querySelector('.hadith');
-exploreBtn.addEventListener('click',()=>{
-    HadithSection.scrollIntoView({
-        behavior :"smooth"
-    })
-})
-// header section 
-let fixedNav = document.querySelector('.header');
-let scrollBtn = document.querySelector('.scrollBtn');
-window.addEventListener("scroll",()=>{
-    window.scrollY > 100 ? fixedNav.classList.add('active') : fixedNav.classList.remove('active');
-    window.scrollY > 250 ? scrollBtn.classList.add('active') : scrollBtn.classList.remove('active');
-})
-scrollBtn.addEventListener('click',()=>{
-    window.scrollTo({
-        top:0,
-        behavior:"smooth"
-    })
-})
-//hadith changer
-let hadithContainer =document.querySelector('.hadithContainer'),
-    next = document.querySelector('.buttons .next'),////////////////////////////////////////////////////////////////fix here
-    prev = document.querySelector('.buttons .prev'),
-    number = document.querySelector('.buttons .number');
-    let hadithIndex = 0;   // 5272 // the number of hadith
-    HadithChanger();
-function HadithChanger()
-{
-//fetch("https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-abudawud.json")// Url////////////////////////////
-    fetch("https://api.hadith.sutanlanb.id/books/muslim?range-1-300")
-    .then(response => response.json())
-    .then(data =>{
-            let AlHadiths = data.data.hadiths;// to enter the json file enter {data} then the name of section you want to {ex}
-            changeHadith();
-            next.addEventListener('click',()=>{
-                hadithIndex == 100 ? hadithIndex = 0 :hadithIndex++;
-//                 hadithIndex == 5272 ? hadithIndex = 0 :hadithIndex++;
-                changeHadith()
-            })
+/* ================= Settings ================= */
+// Hadith source (Forty Hadith of an-Nawawi, Arabic). To use Sahih Muslim instead, change "ara-nawawi" to "ara-muslim" (much bigger file).
+const HADITH_URL = "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-nawawi.json";
+// Aladhan calculation method: 5 = Egyptian General Authority of Survey
+const PRAYER_METHOD = 5;
+// Used when the visitor denies / doesn't support location
+const DEFAULT_CITY = { city: "Cairo", country: "Egypt" };
 
-            prev.addEventListener('click', ()=>{
-                hadithIndex == 0 ? hadithIndex = 100 :hadithIndex--;
-                changeHadith()
-            })
-            function changeHadith()
-            {
-                hadithContainer.innerText = AlHadiths[hadithIndex].text; // here you change the innerText in the section
-                number.innerText = `100 / ${hadithIndex + 1}` // to make it count
-            }
-    })
-}
-/*  محاضرات Section*/
-let sections = document.querySelectorAll("section");
-let links = document.querySelectorAll('.header ul li'); // mistake in this line you arent storage value // let
-links.forEach(link => {
-    link.addEventListener('click',()=>{
-        document.querySelector('.header ul li.active').classList.remove('active');
-        link.classList.add('active');
-        let target = link.dataset.filter;
-        sections.forEach(section => {
-            if(section.classList.contains(target))
-            {
-                section.scrollIntoView({
-                    behavior:"smooth"
-                });
-            }
-        });
-    });
+/* ================= Explore button ================= */
+const exploreBtn = document.querySelector('.title .btn'),
+      hadithSection = document.querySelector('.hadith');
+exploreBtn.addEventListener('click', () => {
+    hadithSection.scrollIntoView({ behavior: "smooth" });
 });
 
-/// Section Quran api 
-let SurahsContainer = document.querySelector(".surahasContainer")
-getSurahs();
-function getSurahs()
-{
-    fetch("https://api.alquran.cloud/v1/meta")
-    .then(response => response.json())
-    .then(data =>{
-        let surahs = data.data.surahs.references;
-        let numberofSurahs = data.data.surahs.count;//114
-        SurahsContainer.innerHTML=""
-        for (let i = 0; i < numberofSurahs; i++) {
-            SurahsContainer.innerHTML +=
-            `
-            <div class="surah">
-                <p>${surahs[i].name}</p>
-                <p>${surahs[i].englishName}</p>
-            </div>
-            `
-        }
-        let surahsTitle = document.querySelectorAll('.surah');
-        let popup = document.querySelector('.surah-popup');
-        let AyatContainer = document.querySelector('.ayat');
-        surahsTitle.forEach((title, index) => {
-        title.addEventListener('click', () => {
-            // fetch(`https://api.quran.gading.dev/surah/${index + 1}`) // i cant make it work i apologize
-            fetch(`https://api.alquran.cloud/v1/surah/${index + 1}/ar.alafasy`)
-            .then(response => response.json())
-            .then(data => {
-                AyatContainer.innerHTML = "";
-                let Ayat = data.data.ayahs;
-                Ayat.forEach(aya => {
-                console.log(Ayat);
-                popup.classList.add('active');
-                AyatContainer.innerHTML += `
-                    <p>
-                    ${aya.text} 
-                    {${aya.numberInSurah}}</p>
-                `;
-                });
-            })
-            .catch(error => {
-                console.log('Error:', error);
-            });
-        });
-        });
-        
-        let closepopup = document.querySelector('.close-popup');
-        closepopup.addEventListener('click', () => {
-        popup.classList.remove('active');
-        });
-        
-    })
-}
-    //////////////////////////////////////////////////////////////////////////////*//////////////////////////////
-    let cards = document.querySelector('.cards');
-    let locationForm = document.querySelector('.location-form');
-    
-    // Check if the Geolocation API is available
-    if ('geolocation' in navigator) {
-    // Prompt the user for their location
-    navigator.geolocation.getCurrentPosition(
-        position => {
-        const { latitude, longitude } = position.coords;
-        getPrayTimesByCoordinates(latitude, longitude);
-        },
-        error => {
-        console.error('Error getting location:', error);
-        showLocationForm();
-        }
-    );
-    } else {
-    showLocationForm();
-    }
-    
-    document.addEventListener('DOMContentLoaded', function() {
-        const Bars = document.querySelector('.bars');/// bars is not working 
-        const SideBar = document.querySelector('.header ul');
-        Bars.addEventListener('click',() => {
-        SideBar.classList.toggle('active');
-        });
-    }); 
-    ///////////
+/* ================= Header + scroll button ================= */
+const fixedNav = document.querySelector('.header');
+const scrollBtn = document.querySelector('.scrollBtn');
+window.addEventListener("scroll", () => {
+    window.scrollY > 100 ? fixedNav.classList.add('active') : fixedNav.classList.remove('active');
+    window.scrollY > 250 ? scrollBtn.classList.add('active') : scrollBtn.classList.remove('active');
+});
+scrollBtn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+});
 
-    locationForm.addEventListener('submit', function(event) {
-    event.preventDefault();
-    
-    let city = document.querySelector('.city-input').value;
-    let country = document.querySelector('.country-input').value;
-    
-    getPrayTimes(city, country);
+/* ================= Nav links + mobile menu ================= */
+const navLinks = document.querySelectorAll('.header ul li');
+const sideMenu = document.querySelector('.header ul');
+navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+        const current = document.querySelector('.header ul li.active');
+        if (current) current.classList.remove('active');
+        link.classList.add('active');
+        const section = document.querySelector(`section.${link.dataset.filter}`);
+        if (section) section.scrollIntoView({ behavior: "smooth" });
+        sideMenu.classList.remove('active'); // close the menu on mobile
     });
-    
-    function showLocationForm() {
-    locationForm.style.display = 'block';
-    }
-    
-    function getPrayTimesByCoordinates(latitude, longitude) {
-    let date = new Date().toISOString().split('T')[0]; // Get the current date in YYYY-MM-DD format
-    let url = `https://api.aladhan.com/v1/timings/${date}?latitude=${latitude}&longitude=${longitude}&method=8`;
-    
-    fetch(url)
-        .then(response => response.json())
-        .then(data => {
-        let times = data.data.timings;
-        cards.innerHTML = "";
-    
-        // Translate each time value to Arabic
-        const translations = {
-            Fajr: "الفجر",
-            Dhuhr: "الظهر",
-            Asr: "العصر",
-            Maghrib: "المغرب",
-            Isha: "العشاء",
-            Sunrise: "شروق الشمس",
-            Sunset: "غروب الشمس",
-            Imsak: "الامساك",
-            Midnight: "منتصف اليل",
-        };
-    
-        for (let time in times) {
-            let translatedTime = translations[time] || time; // Use the translated value if available, otherwise use the original time
-    
-            let timeValue = new Date(`2000-01-01T${times[time]}`); // Create a Date object with the time value
-            let formattedTime = timeValue.toLocaleTimeString([], { hour: 'numeric', minute: 'numeric' }); // Format the time to a 12-hour format
-    
-            cards.innerHTML +=
-            `
-            <div class="card">
-                <div class="circle">
-                <svg>
-                    <circle cx="100" cy="100" r="100"></circle>
-                </svg>
-                <div class="praytime">${formattedTime}</div>
-                </div>
-                <p>${translatedTime}</p>
-            </div>
-            `;
-        }
-        })
-        .catch(error => {
-        console.error('Error:', error);
-        });
-    }
-    
-    function getPrayTimes(city, country) {
-    let date = new Date().toISOString().split('T')[0]; // Get the current date in YYYY-MM-DD format
-    let url = `http://api.aladhan.com/v1/timingsByCity/${date}?city=${city}&country=${country}&method=8`;
-    
-    fetch(url)
-        .then(response => response.json())
-        .then(data => {
-        let times = data.data.timings;
-        cards.innerHTML = "";
-    
-        // Translate each time value to Arabic
-        const translations = {
-            Fajr: "الفجر",
-            Dhuhr: "الظهر",
-            Asr: "العصر",
-            Maghrib: "المغرب",
-            Isha: "العشاء",
-            Sunrise: "شروق الشمس",
-            Sunset: "غروب الشمس",
-            Imsak: "الامساك",
-            Midnight: "منتصف اليل",
-        };
-    
-        for (let time in times) {
-            let translatedTime = translations[time] || time; // Use the translated value if available, otherwise use the original time
-    
-            let timeValue = new Date(`2000-01-01T${times[time]}`); // Create a Date object with the time value
-            let formattedTime = timeValue.toLocaleTimeString([], { hour: 'numeric', minute: 'numeric' }); // Format the time to a 12-hour format
-    
-            cards.innerHTML +=
-            `
-            <div class="card">
-                <div class="circle">
-                <svg>
-                    <circle cx="100" cy="100" r="100"></circle>
-                </svg>
-                <div class="praytime">${formattedTime}</div>
-                </div>
-                <p>${translatedTime}</p>
-            </div>
-            `;
-        }
-        })
-        .catch(error => {
-        console.error('Error:', error);
-        });
-    }
+});
+document.querySelector('.bars').addEventListener('click', () => {
+    sideMenu.classList.toggle('active');
+});
 
+/* ================= Hadith ================= */
+const hadithContainer = document.querySelector('.hadithContainer'),
+      nextHadith = document.querySelector('.hadith .next'),
+      prevHadith = document.querySelector('.hadith .prev'),
+      hadithNumber = document.querySelector('.hadith .number');
+let hadiths = [];
+let hadithIndex = 0;
+
+function showHadith() {
+    if (!hadiths.length) return;
+    hadithContainer.textContent = hadiths[hadithIndex].text;
+    hadithNumber.textContent = `${hadithIndex + 1} / ${hadiths.length}`;
+}
+nextHadith.addEventListener('click', () => {
+    if (!hadiths.length) return;
+    hadithIndex = (hadithIndex + 1) % hadiths.length;
+    showHadith();
+});
+prevHadith.addEventListener('click', () => {
+    if (!hadiths.length) return;
+    hadithIndex = (hadithIndex - 1 + hadiths.length) % hadiths.length;
+    showHadith();
+});
+
+async function loadHadiths() {
+    try {
+        const res = await fetch(HADITH_URL);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        hadiths = (data.hadiths || []).filter(h => h.text && h.text.trim());
+        if (!hadiths.length) throw new Error("No hadiths in response");
+        showHadith();
+    } catch (err) {
+        console.error('Hadith error:', err);
+        hadithContainer.textContent = "تعذر تحميل الأحاديث حاليًا، حاول مرة أخرى لاحقًا.";
+    }
+}
+loadHadiths();
+
+/* ================= Quran: surahs list + popup ================= */
+const surahsContainer = document.querySelector(".surahasContainer");
+const popup = document.querySelector('.surah-popup');
+const ayatContainer = document.querySelector('.ayat');
+
+document.querySelector('.close-popup').addEventListener('click', () => {
+    popup.classList.remove('active');
+});
+
+async function getSurahs() {
+    try {
+        const res = await fetch("https://api.alquran.cloud/v1/meta");
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const surahs = data.data.surahs.references;
+        surahsContainer.innerHTML = surahs.map(s => `
+            <div class="surah" data-number="${s.number}">
+                <p>${s.name}</p>
+                <p>${s.englishName}</p>
+            </div>`).join("");
+    } catch (err) {
+        console.error('Surahs error:', err);
+        surahsContainer.innerHTML = "<p>تعذر تحميل السور حاليًا.</p>";
+    }
+}
+getSurahs();
+
+/* ================= Quran: search ================= */
+let allSurahs = [];
+const searchInput = document.getElementById('surahSearch');
+
+function renderSurahs(surahs) {
+    if (!surahs.length) {
+        surahsContainer.innerHTML = "<p style='grid-column: 1/-1; text-align: center; color: #7f8c8d;'>لا توجد نتائج مطابقة للبحث</p>";
+        return;
+    }
+    surahsContainer.innerHTML = surahs.map(s => `
+        <div class="surah" data-number="${s.number}">
+            <p>${s.name}</p>
+            <p>${s.englishName}</p>
+        </div>`).join("");
+}
+
+async function getSurahs() {
+    try {
+        const res = await fetch("https://api.alquran.cloud/v1/meta");
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        allSurahs = data.data.surahs.references;
+        renderSurahs(allSurahs);
+    } catch (err) {
+        console.error('Surahs error:', err);
+        surahsContainer.innerHTML = "<p>تعذر تحميل السور حاليًا.</p>";
+    }
+}
+getSurahs();
+
+searchInput.addEventListener('input', (e) => {
+    const query = e.target.value.trim().toLowerCase();
+    const filtered = allSurahs.filter(s => 
+        s.name.toLowerCase().includes(query) || 
+        s.englishName.toLowerCase().includes(query) ||
+        String(s.number).includes(query)
+    );
+    renderSurahs(filtered);
+});
+
+
+// one listener for all surahs (event delegation)
+surahsContainer.addEventListener('click', async (e) => {
+    const card = e.target.closest('.surah');
+    if (!card || !card.dataset.number) return;
+    popup.classList.add('active');
+    ayatContainer.innerHTML = "<p>جاري التحميل...</p>";
+    try {
+        const res = await fetch(`https://api.alquran.cloud/v1/surah/${card.dataset.number}/ar.alafasy`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        ayatContainer.innerHTML = data.data.ayahs
+            .map(aya => `<p>${aya.text} ﴿${aya.numberInSurah}﴾</p>`)
+            .join("");
+    } catch (err) {
+        console.error('Surah error:', err);
+        ayatContainer.innerHTML = "<p>تعذر تحميل السورة، حاول مرة أخرى.</p>";
+    }
+});
+
+/* ================= Prayer times ================= */
+const cards = document.querySelector('.cards');
+const PRAYERS = {
+    Fajr: "الفجر",
+    Sunrise: "الشروق",
+    Dhuhr: "الظهر",
+    Asr: "العصر",
+    Maghrib: "المغرب",
+    Isha: "العشاء",
+};
+
+function formatTime(value) {
+    // API may return "04:35" or "04:35 (EET)" -> keep only HH:MM
+    const m = String(value).match(/(\d{1,2}):(\d{2})/);
+    if (!m) return value;
+    const d = new Date(2000, 0, 1, +m[1], +m[2]);
+    return d.toLocaleTimeString('ar-EG', { hour: 'numeric', minute: '2-digit', hour12: true });
+}
+
+function renderPrayerTimes(timings) {
+    cards.innerHTML = Object.entries(PRAYERS).map(([key, label]) => `
+        <div class="card">
+            <div class="circle">
+                <svg><circle cx="100" cy="100" r="100"></circle></svg>
+                <div class="praytime">${formatTime(timings[key])}</div>
+            </div>
+            <p>${label}</p>
+        </div>`).join("");
+}
+
+async function fetchPrayerTimes(url) {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const json = await res.json();
+    renderPrayerTimes(json.data.timings);
+}
+
+function loadByCity({ city, country }) {
+    return fetchPrayerTimes(`https://api.aladhan.com/v1/timingsByCity?city=${encodeURIComponent(city)}&country=${encodeURIComponent(country)}&method=${PRAYER_METHOD}`);
+}
+function loadByCoords(lat, lon) {
+    return fetchPrayerTimes(`https://api.aladhan.com/v1/timings?latitude=${lat}&longitude=${lon}&method=${PRAYER_METHOD}`);
+}
+
+function initPrayerTimes() {
+    const fallback = () => loadByCity(DEFAULT_CITY).catch(err => {
+        console.error('Prayer times error:', err);
+        cards.innerHTML = "<p>تعذر تحميل مواقيت الصلاة حاليًا.</p>";
+    });
+    if (!('geolocation' in navigator)) return fallback();
+    navigator.geolocation.getCurrentPosition(
+        pos => loadByCoords(pos.coords.latitude, pos.coords.longitude).catch(fallback),
+        fallback,
+        { timeout: 8000 }
+    );
+}
+initPrayerTimes();
