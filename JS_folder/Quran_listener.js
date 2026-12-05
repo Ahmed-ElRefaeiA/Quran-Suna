@@ -1,98 +1,94 @@
-let audio = document.querySelector(".quranplayer"),
-surahsContainer = document.querySelector(".surahs"),
-next = document.querySelector(".next"),
-perv = document.querySelector(".perv"),
-play = document.querySelector(".play"),
-ayah = document.querySelector(".ayah");
-//   function get surahs
-getSurahs();
-function getSurahs() {
-// fetch to get surahs
-fetch("https://api.quran.gading.dev/surah")
-    .then((Response) => Response.json())
-    .then((data) => {
-    for (let surah in data.data) {
-        surahsContainer.innerHTML += `<div>
-        <p>${data.data[surah].name.long}</p>
-        <p>${data.data[surah].name.transliteration.en}</p>
-        </div>`;
-    }
-    //   select all surahs
-    let allSurahs = document.querySelectorAll(".surahs div"),
-        AyahsText,
-        AyahsAudio;
-    allSurahs.forEach((surah, index) => {
-        surah.addEventListener("click", () => {
-        fetch(`https://api.quran.gading.dev/surah/${index + 1}`)
-            .then((Response) => Response.json())
-            .then((data) => {
-            let verses = data.data.verses;
-            AyahsAudio = [];
-            AyahsText = [];
-            verses.forEach((verses) => {
-                AyahsAudio.push(verses.audio.primary);
-                AyahsText.push(verses.text.arab);
-            });
-            let AyahsIndex = 0;
-            changeAyah(AyahsIndex);
-            audio.addEventListener("ended", () => {
-                AyahsIndex++;
-                if (AyahsIndex < AyahsAudio.length) {
-                changeAyah(AyahsIndex);
-                } else {
-                AyahsIndex = 0;
-                changeAyah(AyahsIndex);
-                audio.pause;
-                Swal.fire({
-                    position: "center",
-                    icon: "success",
-                    title: "Surah has been saved",
-                    showConfirmButton: false,
-                    timer: 1500,
-                });
-                isPlaying = true;
-                togglePlay();
-                }
-            });
+const audio = document.querySelector(".quranplayer"),
+      surahsContainer = document.querySelector(".surahs"),
+      nextBtn = document.querySelector(".next"),
+      prevBtn = document.querySelector(".perv"),
+      playBtn = document.querySelector(".play"),
+      ayahBox = document.querySelector(".ayah");
 
-            // ================= next buttons
-            next.addEventListener("click", () => {
-                AyahsIndex < AyahsAudio.length - 1
-                ? AyahsIndex++
-                : (AyahsIndex = 0);
-                changeAyah(AyahsIndex);
-            });
-            //   ==========
-            // ==============prev buttons
-            perv.addEventListener("click", () => {
-                AyahsIndex == 0 ? AyahsAudio.length - 1 : AyahsIndex--;
-                changeAyah(AyahsIndex);
-            });
-            //   ============
-            //   pause buttons
-            let isPlaying = false;
-            togglePlay();
-            function togglePlay() {
-                if (isPlaying) {
-                audio.pause();
-                play.innerHTML = `<i class="fa-solid fa-play"></i>`;
-                isPlaying = false;
-                } else {
-                audio.play();
-                play.innerHTML = `<i class="fa-solid fa-pause"></i>`;
-                isPlaying = true;
-                }
-            }
+let ayahsAudio = [];
+let ayahsText = [];
+let ayahIndex = 0;
 
-            play.addEventListener("click", togglePlay);
-            // ========
-            function changeAyah(index) {
-                audio.src = AyahsAudio[index];
-                ayah.innerHTML = AyahsText[index];
-            }
-            });
-        });
-    });
-    });
+function setPlayIcon(isPlaying) {
+    playBtn.innerHTML = isPlaying
+        ? `<i class="fa-solid fa-pause"></i>`
+        : `<i class="fa-solid fa-play"></i>`;
 }
-// click into surahsContainer (loop)
+
+function changeAyah(index) {
+    if (!ayahsAudio.length) return;
+    ayahIndex = index;
+    audio.src = ayahsAudio[index];
+    ayahBox.textContent = ayahsText[index];
+    audio.play().catch(() => {}); // browsers may block autoplay until the user clicks
+}
+
+/* ---- listeners are added ONCE (before, they were added on every surah click,
+        so ayahs started skipping after clicking a few surahs) ---- */
+audio.addEventListener("play", () => setPlayIcon(true));
+audio.addEventListener("pause", () => setPlayIcon(false));
+audio.addEventListener("ended", () => {
+    if (ayahIndex < ayahsAudio.length - 1) {
+        changeAyah(ayahIndex + 1);
+    } else {
+        ayahIndex = 0;
+        ayahBox.textContent = "انتهت السورة، اختر سورة أخرى للاستماع";
+        if (window.Swal) {
+            Swal.fire({
+                position: "center",
+                icon: "success",
+                title: "انتهت السورة",
+                showConfirmButton: false,
+                timer: 1500,
+            });
+        }
+    }
+});
+nextBtn.addEventListener("click", () => {
+    if (!ayahsAudio.length) return;
+    changeAyah((ayahIndex + 1) % ayahsAudio.length);
+});
+prevBtn.addEventListener("click", () => {
+    if (!ayahsAudio.length) return;
+    changeAyah((ayahIndex - 1 + ayahsAudio.length) % ayahsAudio.length);
+});
+playBtn.addEventListener("click", () => {
+    if (!ayahsAudio.length) return;
+    audio.paused ? audio.play() : audio.pause();
+});
+
+/* ---- load surahs list ---- */
+async function getSurahs() {
+    try {
+        const res = await fetch("https://api.alquran.cloud/v1/surah");
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const { data } = await res.json();
+        surahsContainer.innerHTML = data.map(s => `
+            <div data-number="${s.number}">
+                <p>${s.name}</p>
+                <p>${s.englishName}</p>
+            </div>`).join("");
+    } catch (err) {
+        console.error("Surahs error:", err);
+        surahsContainer.innerHTML = "<p>تعذر تحميل السور حاليًا.</p>";
+    }
+}
+getSurahs();
+
+/* ---- click a surah (event delegation) ---- */
+surahsContainer.addEventListener("click", async (e) => {
+    const item = e.target.closest("div[data-number]");
+    if (!item) return;
+    ayahBox.textContent = "جاري التحميل...";
+    try {
+        const res = await fetch(`https://api.alquran.cloud/v1/surah/${item.dataset.number}/ar.alafasy`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const { data } = await res.json();
+        ayahsAudio = data.ayahs.map(a => a.audio);
+        ayahsText = data.ayahs.map(a => a.text);
+        changeAyah(0);
+    } catch (err) {
+        console.error("Surah error:", err);
+        ayahBox.textContent = "تعذر تحميل السورة، حاول مرة أخرى.";
+    }
+});
