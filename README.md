@@ -83,10 +83,3 @@ Suggestions and improvements are welcome. Feel free to open an issue or submit a
  
 ⭐ If you like this project, consider giving it a star!
  
-
-
-
-
-## 📸 Screenshot
-*(<img width="1364" height="678" alt="image" src="https://github.com/user-attachments/assets/45c235fd-6e16-43d2-bc1f-9805b8f1d5cc" />
-)*
