@@ -1,149 +1,271 @@
 @import url("https://fonts.googleapis.com/css2?family=Cairo:wght@200;300;400;500;600;700;800;900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,500;1,700&family=Work+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+/* Quran Player Design */
+:root {
+    --primary-color: #43a047;
+    --primary-dark: #2e7d32;
+    --primary-light: #e8f5e9;
+    --text-color: #2c3e50;
+    --text-muted: #7f8c8d;
+    --bg-color: #f5f7f8;
+    --card-bg: #ffffff;
+    --shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    --shadow-hover: 0 15px 35px rgba(67, 160, 71, 0.15);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
 
 * {
-    padding: 0;
-    margin: 0;
     box-sizing: border-box;
-    outline: none;
-    border: none;
+    margin: 0;
+    padding: 0;
+    font-family: 'Cairo', sans-serif;
 }
 
 body {
-    font-family: "Cairo", sans-serif;
-    background: url(../images/back.jpg) center center/cover no-repeat fixed;
+    background-color: var(--bg-color);
+    color: var(--text-color);
     direction: rtl;
+    min-height: 100vh;
+    padding: 20px 0;
 }
 
 .container {
-    max-width: 1250px;
-    width: 100%;
-    padding: 0 15px;
+    width: 90%;
+    max-width: 1200px;
     margin: 0 auto;
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    gap: 30px;
+    align-items: start;
 }
 
-/* player */
+/* Player Styling */
 .player {
-    background: linear-gradient(to right, #000, #434343);
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 30px 24px;
+    box-shadow: var(--shadow);
     position: sticky;
-    top: 0;
-    padding: 20px;
-    margin: 10px 0;
-    z-index: 1;
-    border-radius: 5px;
-    -webkit-border-radius: 5px;
-    -moz-border-radius: 5px;
-    -ms-border-radius: 5px;
-    -o-border-radius: 5px;
-}
-
-.player .ayah {
-    padding: 10px 0;
-    font-size: 20px;
-    color: #fff;
+    top: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     text-align: center;
+    border: 1px solid rgba(67, 160, 71, 0.1);
 }
 
-.player audio {
+.ayah {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--primary-dark);
+    line-height: 1.8;
+    margin-bottom: 25px;
+    min-height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--primary-light);
+    border-radius: 15px;
+    padding: 15px 20px;
     width: 100%;
-    height: 50px;
-    margin: 15px 0;
+    border-right: 5px solid var(--primary-color);
 }
 
+.quranplayer {
+    width: 100%;
+    margin-bottom: 20px;
+    outline: none;
+}
+
+/* Custom Controls Row */
 .player .buttons {
     display: flex;
-    justify-content: space-around;
+    justify-content: center;
     align-items: center;
+    gap: 20px;
+    width: 100%;
+    margin-top: 10px;
 }
 
-.buttons .icon {
-    width: 60px;
-    height: 60px;
-    background-color: #fff;
+.player .buttons .icon {
+    width: 55px;
+    height: 55px;
     border-radius: 50%;
-    display: grid;
-    place-items: center;
-    color: #13162f;
-    font-size: 20px;
+    background-color: var(--primary-light);
+    color: var(--primary-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
     cursor: pointer;
-    -webkit-border-radius: 50%;
-    -moz-border-radius: 50%;
-    -ms-border-radius: 50%;
-    -o-border-radius: 50%;
+    font-size: 20px;
+    transition: var(--transition);
+    border: 1px solid rgba(67, 160, 71, 0.1);
 }
 
-.surahs>div {
-    color: #000;
-    background-color: #fff;
-    box-shadow: 0 0 4px rgba(0, 0, 0, 0.6);
-    font-weight: bold;
-    width: calc(100% - 90px);
-    transition: 0.4s color ease;
-    cursor: pointer;
-    margin-bottom: 20px;
-    border-radius: 10px;
-    text-align: center;
-    padding: 20px 20px;
-    position: relative;
-    font-size: 20px;
-    counter-increment: surah-counter;
-    -webkit-transition: 0.4s color ease;
-    -moz-transition: 0.4s color ease;
-    -ms-transition: 0.4s color ease;
-    -o-transition: 0.4s color ease;
-    -webkit-border-radius: 10px;
-    -moz-border-radius: 10px;
-    -ms-border-radius: 10px;
-    -o-border-radius: 10px;
+.player .buttons .icon:hover {
+    background-color: var(--primary-color);
+    color: #ffffff;
+    transform: scale(1.1);
 }
 
-.surahs>div::after {
-    position: absolute;
-    content: counter(surah-counter);
-    top: 0%;
-    left: -90px;
-    height: 70px;
+.player .buttons .icon.play {
     width: 70px;
-    background-color: inherit;
-    transform: translateY(5px);
-    border-radius: 50%;
-    margin-bottom: 10px;
-    font-size: 25px;
-    line-height: 70px;
-    box-shadow: inherit;
+    height: 70px;
+    font-size: 28px;
+    background-color: var(--primary-color);
+    color: #ffffff;
+    box-shadow: 0 8px 20px rgba(67, 160, 71, 0.3);
+}
+
+.player .buttons .icon.play:hover {
+    background-color: var(--primary-dark);
+    box-shadow: 0 10px 25px rgba(46, 125, 50, 0.4);
+    transform: scale(1.08);
+}
+
+/* Surahs List Styling */
+.surahs {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 15px;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 10px;
+    padding-right: 5px;
+}
+
+/* Custom Scrollbar for Surahs List */
+.surahs::-webkit-scrollbar {
+    width: 6px;
+}
+
+.surahs::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.surahs::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+
+.surahs::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+.surahs > div {
+    background: var(--card-bg);
+    border-radius: 15px;
+    padding: 15px 20px;
     text-align: center;
-    transition: inherit;
-    transition: 0.4s;
-    -webkit-border-radius: 50%;
-    -moz-border-radius: 50%;
-    -ms-border-radius: 50%;
-    -o-border-radius: 50%;
-    -webkit-transform: translateY(5px);
-    -moz-transform: translateY(5px);
-    -ms-transform: translateY(5px);
-    -o-transform: translateY(5px);
-    -webkit-transition: inherit;
-    -moz-transition: inherit;
-    -ms-transition: inherit;
-    -o-transition: inherit;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: var(--transition);
+    border: 1px solid transparent;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
 }
 
-.surahs>div::before {
-    content: "";
-    position: absolute;
-    border: 15px solid transparent;
-    border-color: transparent #f00 transparent transparent;
-    left: -30px;
-    top: 25px;
-    transition: 0.4s;
+.surahs > div:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+    border-color: rgba(67, 160, 71, 0.3);
+    background: var(--primary-light);
 }
 
-.surahs>div:hover,
-.surahs>div:hover::after {
-    background: linear-gradient(to right, #000, #434343);
-    color: #fff;
-    transition: 0.4s;
-    -webkit-transition: 0.4s;
-    -moz-transition: 0.4s;
-    -ms-transition: 0.4s;
-    -o-transition: 0.4s;
+.surahs > div p:first-child {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--primary-dark);
+}
+
+.surahs > div p:last-child {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.surahs > div.active {
+    background: var(--primary-color);
+    color: #ffffff;
+    border-color: var(--primary-dark);
+}
+
+.surahs > div.active p:first-child,
+.surahs > div.active p:last-child {
+    color: #ffffff;
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    .container {
+        grid-template-columns: 320px 1fr;
+        gap: 20px;
+    }
+    .player {
+        padding: 20px 15px;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 10px 0;
+    }
+    
+    .container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        width: 95%;
+    }
+    
+    .player {
+        position: sticky;
+        top: 10px;
+        z-index: 100;
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        padding: 15px;
+        border-radius: 15px;
+    }
+    
+    .ayah {
+        font-size: 16px;
+        min-height: auto;
+        padding: 10px 15px;
+        margin-bottom: 15px;
+    }
+    
+    .player .buttons {
+        gap: 15px;
+    }
+    
+    .player .buttons .icon {
+        width: 45px;
+        height: 45px;
+        font-size: 16px;
+    }
+    
+    .player .buttons .icon.play {
+        width: 55px;
+        height: 55px;
+        font-size: 22px;
+    }
+    
+    .surahs {
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+        max-height: none;
+        overflow-y: visible;
+        padding: 5px;
+    }
+    
+    .surahs > div {
+        padding: 12px 15px;
+        border-radius: 12px;
+    }
+    
+    .surahs > div p:first-child {
+        font-size: 16px;
+    }
+    
+    .surahs > div p:last-child {
+        font-size: 12px;
+    }
 }
