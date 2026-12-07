@@ -14,7 +14,7 @@ A responsive Arabic (RTL) website that brings together Hadith, Islamic lectures,
 - **📖 Hadith:** browse Hadith one by one with next/previous buttons and a counter. The text is fetched live from a Hadith API (Sahih Muslim).
 - **🎓 Lectures:** cards for well-known scholars with direct links to their YouTube channels and audio lectures, plus embedded videos.
 - **📿 Quran:** the full list of 114 surahs. Click any surah to read its verses in a full-screen reader.
-- **🎧 Quran audio player:** a separate player page that plays a surah verse by verse, showing the current verse text, with play/pause and next/previous controls.
+- **🎧 Quran audio player:** a separate player page that plays a surah verse by verse for alafasy, showing the current verse text, with play/pause and next/previous controls.
 - **🕐 Prayer times:** daily prayer times based on the visitor's location (with a fallback city if location is denied), shown in Arabic.
 - **📱 Fully responsive:** works on phones, tablets and desktops, with a collapsible mobile menu.
 - **♿ Accessibility touches:** keyboard-friendly buttons, image alt text, and reduced-motion support.
